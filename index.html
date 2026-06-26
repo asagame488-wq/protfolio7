@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>علاء سعيد عساف | بورتفوليو احترافي متكامل</title>
+    <!-- Chosen Palette: Warm Sand & Professional Slate (Slate-900, Orange-600, Amber-50) -->
+    <!-- Application Structure Plan: 
+        1. Hero Section: جذب الانتباه فوري بدمج هويتي المصور والمسوق.
+        2. Interactive Skills: مخطط رادار يوضح التوازن بين الفن والبيانات.
+        3. Services & AI Tool: عرض الخدمات مع أداة تفاعلية لتوليد أفكار الحملات.
+        4. Pricing Tabs: نظام تبويب ذكي يعرض باقات (السوشيال ميديا، التصوير، الإدارة) دون ازدحام.
+        5. Visual Timeline: عرض المشاريع الكبرى المذكورة في ملف Alaa Said Assaf 1_20260604_160429_٠٠٠٠.pdf.
+        6. Contact: دعوة واضحة للعمل.
+        تم اختيار هذا الهيكل لأنه يحول "السيرة الذاتية" إلى "تجربة استشارية" للعميل.
+    -->
+    <!-- Visualization & Content Choices: 
+        - ميزان المهارات: Chart.js (Radar) لتوضيح الشمولية المهنية.
+        - الباقات: Tabs (JS) لتنظيم الأسعار بوضوح.
+        - المولد الذكي: Interactive Form لمحاكاة دور علاء كخبير استراتيجي.
+        - التقنيات: Tailwind CSS للتنسيق، Chart.js للرسوم، Vanilla JS للمنطق. 
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. 
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #fdfaf6; color: #1e293b; }
+        .chart-container { position: relative; width: 100%; max-width: 550px; margin: auto; height: 350px; max-height: 400px; }
+        .pricing-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .pricing-card:hover { transform: translateY(-10px); }
+        .nav-link { transition: color 0.3s; }
+        .nav-link:hover { color: #ea580c; }
+        .animate-subtle { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-lg">A</div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900">علاء عساف</span>
+                </div>
+                <div class="hidden md:flex space-x-reverse space-x-8 text-sm font-bold">
+                    <a href="#about" class="nav-link">عني</a>
+                    <a href="#services" class="nav-link">الخدمات</a>
+                    <a href="#pricing" class="nav-link">الأسعار</a>
+                    <a href="#projects" class="nav-link">الأعمال</a>
+                    <a href="#contact" class="bg-orange-600 text-white px-6 py-2 rounded-full hover:bg-orange-700 transition-all shadow-md">اطلب خدمتك</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 px-4 overflow-hidden border-b border-orange-100">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="text-right">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                    </span>
+                    متاح لمشاريع جديدة 2026
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 leading-[1.2] mb-6">
+                    أصنع لك <span class="text-orange-600">بصمة مرئية</span> <br>بذكاء تسويقي
+                </h1>
+                <p class="text-xl text-slate-600 mb-10 max-w-xl leading-relaxed">
+                    من مواقع تصوير كبرى المسلسلات إلى لوحات تحكم الميديا باير؛ أجمع لك بين "الدقة السينمائية" و "نتائج المبيعات" لنمو نشاطك التجاري.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#pricing" class="px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-xl">استعراض الباقات</a>
+                    <a href="https://sites.google.com/view/asa-7-media" target="_blank" class="px-8 py-4 border-2 border-slate-200 rounded-2xl font-bold hover:bg-orange-50 transition-all">معرض الأعمال</a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="bg-white p-6 rounded-[2.5rem] shadow-2xl border border-orange-50 relative z-10 animate-subtle">
+                    <h3 class="text-center font-bold text-slate-800 mb-6">تحليل ميزان القوى المهنية</h3>
+                    <div class="chart-container">
+                        <canvas id="skillsRadar"></canvas>
+                    </div>
+                    <div class="mt-6 grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2 bg-slate-50 rounded-xl">
+                            <div class="text-orange-600 font-bold text-lg">+2</div>
+                            <div class="text-[10px] text-slate-500">سنوات خبرة</div>
+                        </div>
+                        <div class="p-2 bg-slate-50 rounded-xl">
+                            <div class="text-orange-600 font-bold text-lg">100%</div>
+                            <div class="text-[10px] text-slate-500">دقة بيانات</div>
+                        </div>
+                        <div class="p-2 bg-slate-50 rounded-xl">
+                            <div class="text-orange-600 font-bold text-lg">4K</div>
+                            <div class="text-[10px] text-slate-500">جودة تصوير</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-orange-200 rounded-full blur-3xl opacity-30"></div>
+                <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-slate-200 rounded-full blur-3xl opacity-30"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Paragraph -->
+    <section id="about" class="py-16 px-4 bg-white">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-6">لماذا تختار علاء عساف؟</h2>
+            <p class="text-lg text-slate-600 leading-loose">
+                الخبرة الميدانية هي ما يميزني. عندما أدير حملتك الإعلانية، فأنا لا أكتفي بالأرقام، بل أطبق حسّي الفني كمساعد مصور وفني إضاءة عمل في مسلسلات ضخمة وحفلات كبرى لضمان أن يكون محتواك جذاباً بصرياً قبل أن يكون مبرمجاً تقنياً. أقدم لك مزيجاً نادراً من المهارات التقنية في تشغيل كاميرات ARRI و Ronin، والاحترافية الرقمية في الميديا باير وإدارة البيانات، مما يضمن لك أعلى عائد استثمار (ROI).
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section id="services" class="py-20 px-4 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">خدمات احترافية لنمو متكامل</h2>
+                <p class="text-slate-500">نحن لا نقدم مجرد خدمة، بل نبني لك نظاماً متكاملاً للظهور والمبيعات</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Digital Marketing -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all">
+                    <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-2xl mb-6">📈</div>
+                    <h3 class="text-xl font-bold mb-4">الميديا باير والتسويق</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">إدارة حملات ممولة (Meta, TikTok, Google) باستهداف دقيق لتقليل تكلفة الرسالة وزيادة التحويلات.</p>
+                    <ul class="text-xs space-y-2 text-slate-500">
+                        <li>• إعداد بكسل التتبع</li>
+                        <li>• اختبار A/B للنتائج</li>
+                        <li>• تقارير أداء دورية</li>
+                    </ul>
+                </div>
+                <!-- Shooting & Reels -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all">
+                    <div class="w-14 h-14 bg-slate-100 text-slate-700 rounded-2xl flex items-center justify-center text-2xl mb-6">🎬</div>
+                    <h3 class="text-xl font-bold mb-4">تصوير الإعلانات والريلز</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">تصوير ومونتاج فيديوهات احترافية تواكب التريند باستخدام معدات إضاءة سينمائية ومثبتات حركة.</p>
+                    <ul class="text-xs space-y-2 text-slate-500">
+                        <li>• توجيه فني (Creative Direction)</li>
+                        <li>• مونتاج سريع وجذاب</li>
+                        <li>• تصوير منتجات High-End</li>
+                    </ul>
+                </div>
+                <!-- Social Media Admin -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6">📱</div>
+                    <h3 class="text-xl font-bold mb-4">إدارة وسائل التواصل</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">تصميم خطط محتوى شهرية، كتابة محتوى (Copywriting)، وتصميم بوستات احترافية مع اللوجو الخاص بك.</p>
+                    <ul class="text-xs space-y-2 text-slate-500">
+                        <li>• جدولة المنشورات</li>
+                        <li>• تصميم هويات بصرية</li>
+                        <li>• زيادة التفاعل العضوي</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Campaign Idea Tool -->
+    <section class="py-20 px-4 bg-slate-900 text-white overflow-hidden relative">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-10">
+                <span class="text-orange-500 font-bold tracking-widest text-sm uppercase">ميزة تفاعلية</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-4 mb-6">خطط لحملتك القادمة الآن</h2>
+                <p class="text-slate-400">اختر نوع نشاطك واكتشف كيف يمكنني مساعدتك في 3 ثوانٍ</p>
+            </div>
+            <div class="bg-slate-800 p-8 rounded-[2rem] shadow-2xl border border-slate-700">
+                <div class="grid md:grid-cols-3 gap-4 mb-8">
+                    <button onclick="showAIPan('ecommerce')" class="ai-tab-btn p-4 rounded-xl border border-slate-600 hover:bg-orange-600 transition-all flex flex-col items-center gap-3">
+                        <span class="text-2xl">🛒</span>
+                        <span class="font-bold text-sm">متجر إلكتروني</span>
+                    </button>
+                    <button onclick="showAIPan('service')" class="ai-tab-btn p-4 rounded-xl border border-slate-600 hover:bg-orange-600 transition-all flex flex-col items-center gap-3">
+                        <span class="text-2xl">🛠️</span>
+                        <span class="font-bold text-sm">خدمات/مطاعم</span>
+                    </button>
+                    <button onclick="showAIPan('personal')" class="ai-tab-btn p-4 rounded-xl border border-slate-600 hover:bg-orange-600 transition-all flex flex-col items-center gap-3">
+                        <span class="text-2xl">👤</span>
+                        <span class="font-bold text-sm">براند شخصي</span>
+                    </button>
+                </div>
+                <div id="ai-response" class="p-6 bg-slate-900/50 rounded-2xl border border-slate-700 min-h-[150px] flex items-center justify-center text-center">
+                    <p class="text-slate-500 italic">اضغط على نوع نشاطك لعرض الاستراتيجية المقترحة...</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-0 right-0 w-96 h-96 bg-orange-600/10 blur-[120px] rounded-full"></div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">باقات الاستثمار والنتائج</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto mb-10">اختر الباقة التي تناسب مرحلة نمو مشروعك الحالية. جميع الباقات قابلة للتخصيص.</p>
+                
+                <!-- Pricing Tabs -->
+                <div class="flex flex-wrap justify-center gap-2 mb-16">
+                    <button onclick="switchPricing('social')" id="tab-social" class="tab-btn active px-6 py-3 rounded-xl font-bold transition-all bg-orange-600 text-white">السوشيال ميديا</button>
+                    <button onclick="switchPricing('video')" id="tab-video" class="tab-btn px-6 py-3 rounded-xl font-bold transition-all bg-slate-100 text-slate-600 hover:bg-orange-50">التصوير والريلز</button>
+                    <button onclick="switchPricing('admin')" id="tab-admin" class="tab-btn px-6 py-3 rounded-xl font-bold transition-all bg-slate-100 text-slate-600 hover:bg-orange-50">الخدمات الإدارية</button>
+                </div>
+            </div>
+
+            <div id="pricing-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Content generated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 bg-white border-y border-orange-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-4xl font-bold mb-4">أعمال تركت أثراً</h2>
+                    <p class="text-slate-500">مقتطفات من مسيرة مهنية شملت كبرى الإنتاجات والفعاليات في مصر والوطن العربي، كما هو موثق في ملف Alaa Said Assaf 1_20260604_160429_٠٠٠٠.pdf.</p>
+                </div>
+                <a href="https://sites.google.com/view/asa-7-media" class="text-orange-600 font-bold flex items-center gap-2 hover:underline">
+                    مشاهدة المعرض الكامل <span>←</span>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative overflow-hidden rounded-[2rem] bg-slate-100 aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                    <div class="absolute bottom-8 right-8 text-white">
+                        <span class="text-xs font-bold uppercase tracking-widest text-orange-400 mb-2 block">إنتاج تلفزيوني</span>
+                        <h3 class="text-2xl font-bold">مسلسل قطر صغنتوت</h3>
+                        <p class="text-sm opacity-80 mt-2">مساعد مصور | بطولة محمد رجب</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-[2rem] bg-slate-200 aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                    <div class="absolute bottom-8 right-8 text-white">
+                        <span class="text-xs font-bold uppercase tracking-widest text-orange-400 mb-2 block">حفلات مباشرة</span>
+                        <h3 class="text-2xl font-bold">عمرو دياب وتامر حسني</h3>
+                        <p class="text-sm opacity-80 mt-2">تغطية بصرية وتصوير مباشر</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-[2rem] bg-slate-300 aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+                    <div class="absolute bottom-8 right-8 text-white">
+                        <span class="text-xs font-bold uppercase tracking-widest text-orange-400 mb-2 block">إعلانات تجارية</span>
+                        <h3 class="text-2xl font-bold">إعلان وزير الحلو</h3>
+                        <p class="text-sm opacity-80 mt-2">Gaffer (فني إضاءة)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA & Contact -->
+    <footer id="contact" class="bg-slate-950 text-white pt-24 pb-12 px-4 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 mb-24">
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 leading-tight">هل أنت مستعد لنقل مشروعك <br><span class="text-orange-500 underline decoration-wavy underline-offset-8">للمستوى التالي؟</span></h2>
+                    <p class="text-slate-400 text-lg mb-10">لا تتردد في التواصل معي لمناقشة فكرتك، سأقوم بتحليل احتياجاتك وتقديم عرض سعر مخصص يحقق أهدافك.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center text-xl">📞</div>
+                            <div>
+                                <div class="text-slate-500 text-xs">اتصل أو واتساب</div>
+                                <div class="text-xl font-bold tracking-wide" dir="ltr">+20 100 798 4436</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center text-xl">✉️</div>
+                            <div>
+                                <div class="text-slate-500 text-xs">البريد الإلكتروني</div>
+                                <div class="text-lg font-bold">alaasaid3122@gmail.com</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-10 rounded-[3rem] border border-slate-800 shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-8">أرسل استفسارك الآن</h3>
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('شكراً لتواصلك! سيتم الرد عليك خلال 24 ساعة.');">
+                        <input type="text" placeholder="الاسم الكريم" class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:ring-2 focus:ring-orange-600 outline-none">
+                        <input type="email" placeholder="البريد الإلكتروني أو الهاتف" class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:ring-2 focus:ring-orange-600 outline-none">
+                        <textarea rows="4" placeholder="ما هي الخدمة التي تهتم بها؟" class="w-full p-4 bg-slate-800 border border-slate-700 rounded-2xl focus:ring-2 focus:ring-orange-600 outline-none"></textarea>
+                        <button class="w-full py-4 bg-orange-600 text-white font-bold rounded-2xl hover:bg-orange-700 shadow-lg shadow-orange-900/20 transition-all uppercase tracking-widest">إرسال الطلب</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="pt-12 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-slate-500 text-sm">
+                    &copy; 2026 علاء سعيد عساف. جميع الحقوق محفوظة. تم التصميم باحترافية.
+                </div>
+                <div class="flex gap-6">
+                    <a href="https://www.linkedin.com/in/alaa-said-assaf-b18285328" class="text-slate-400 hover:text-white transition-colors">LinkedIn</a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors">Instagram</a>
+                    <a href="https://sites.google.com/view/asa-7-media" class="text-slate-400 hover:text-white transition-colors">Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Skills Chart
+        const ctx = document.getElementById('skillsRadar').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['ميديا باير', 'تصوير سينمائي', 'إدارة بيانات', 'إضاءة (Gaffer)', 'كتابة محتوى', 'تواصل عملاء'],
+                datasets: [{
+                    label: 'مستوى التمكن',
+                    data: [92, 95, 88, 90, 85, 94],
+                    fill: true,
+                    backgroundColor: 'rgba(234, 88, 12, 0.2)',
+                    borderColor: 'rgb(234, 88, 12)',
+                    pointBackgroundColor: 'rgb(234, 88, 12)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(234, 88, 12)'
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Pricing Logic
+        const pricingData = {
+            social: [
+                { name: 'الباقة الأساسية', price: '3,000', features: ['8 تصميمات احترافية', 'كتابة محتوى إبداعي', 'وضع اللوجو الخاص بك', 'رد محدود على التعليقات'], popular: false },
+                { name: 'الباقة المتقدمة', price: '6,000', features: ['15 تصميم احترافي', '2 فيديو ريلز (مونتاج)', 'إدارة حملة إعلانية واحدة', 'خطة محتوى شهرية'], popular: true },
+                { name: 'باقة الـ VIP', price: '10,000', features: ['20 تصميم + 4 ريلز', 'إدارة 3 حملات ممولة', 'تحليل بيانات وتقارير', 'إدارة كاملة للحسابات'], popular: false }
+            ],
+            video: [
+                { name: 'باقة ريلز مصغرة', price: '3,500', features: ['5 فيديوهات ريلز قصيرة', 'تصوير يوم واحد', 'إضاءة أساسية', 'مونتاج سريع'], popular: false },
+                { name: 'باقة ريلز شاملة', price: '7,000', features: ['12 فيديو ريلز احترافي', 'تجهيز إضاءة سينمائية', 'توجيه فني واختيار تريندات', 'مونتاج متطور'], popular: true },
+                { name: 'إعلان تجاري', price: '15,000', features: ['تصوير إعلان 4K كامل', 'استخدام Ronin & ARRI', 'فريق إضاءة محترف', 'تصحيح ألوان سينمائي'], popular: false }
+            ],
+            admin: [
+                { name: 'إدارة رسائل (Part)', price: '3,500', features: ['8 ساعات يومياً أونلاين', 'رد على جميع المنصات', 'تنظيم الطلبات', 'لباقة واحترافية عالية'], popular: false },
+                { name: 'كول سنتر شامل', price: '5,000', features: ['مكالمات ورسائل (Full)', 'متابعة شحن وتوصيل', 'تحصيل مبيعات (Telesales)', 'تقارير أداء يومية'], popular: true },
+                { name: 'إدخال بيانات', price: '2,500', features: ['تفريغ 1000 منتج/عميل', 'تنظيم جداول Excel', 'دقة وسرعة متناهية', 'تنظيف قواعد البيانات'], popular: false }
+            ]
+        };
+
+        function switchPricing(type) {
+            const grid = document.getElementById('pricing-grid');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-orange-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            document.getElementById('tab-' + type).classList.add('bg-orange-600', 'text-white');
+            document.getElementById('tab-' + type).classList.remove('bg-slate-100', 'text-slate-600');
+
+            grid.innerHTML = pricingData[type].map(pkg => `
+                <div class="pricing-card bg-white p-10 rounded-[2.5rem] border ${pkg.popular ? 'border-orange-500 ring-4 ring-orange-50 shadow-2xl relative' : 'border-slate-100 shadow-sm'}">
+                    ${pkg.popular ? '<span class="absolute -top-4 right-10 bg-orange-600 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">الأكثر طلباً</span>' : ''}
+                    <h3 class="text-2xl font-bold mb-4">${pkg.name}</h3>
+                    <div class="text-4xl font-black mb-8">${pkg.price} <span class="text-sm font-normal text-slate-400 italic">ج.م / شهرياً</span></div>
+                    <ul class="space-y-4 mb-10">
+                        ${pkg.features.map(f => `<li class="flex items-center gap-3 text-slate-600 text-sm"> <span class="text-orange-600">✓</span> ${f} </li>`).join('')}
+                    </ul>
+                    <button class="w-full py-4 rounded-2xl font-bold transition-all ${pkg.popular ? 'bg-orange-600 text-white shadow-lg shadow-orange-200' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}">اختيار الباقة</button>
+                </div>
+            `).join('');
+        }
+
+        // AI Tool Logic
+        const aiStrategy = {
+            ecommerce: "استراتيجية المتجر: سنركز على حملات 'Conversion' على فيسبوك وتيك توك مع تصوير فيديوهات ريلز للمنتجات تبرز التفاصيل (4K) لرفع الثقة وزيادة المبيعات المباشرة.",
+            service: "استراتيجية الخدمات: نعتمد على 'Lead Generation' وإدارة رسائل احترافية للرد السريع، مع تصميم بوستات تبرز جودة الخدمة ونتائج العملاء السابقين.",
+            personal: "استراتيجية البراند: نركز على 'Storytelling' من خلال الريلز اليومية وإضاءة سينمائية تبرز كاريزما الشخصية، لبناء علاقة قوية وطويلة الأمد مع الجمهور."
+        };
+
+        function showAIPan(type) {
+            const res = document.getElementById('ai-response');
+            res.innerHTML = `<p class="text-orange-400 font-bold leading-relaxed animate-pulse">${aiStrategy[type]}</p>`;
+            setTimeout(() => { res.querySelector('p').classList.remove('animate-pulse'); }, 1000);
+        }
+
+        // Initialize
+        window.onload = () => switchPricing('social');
+    </script>
+</body>
+</html>
